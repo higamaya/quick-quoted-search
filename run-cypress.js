@@ -4,7 +4,7 @@ const path = require("path");
 const { Browser, detectBrowserPlatform, computeExecutablePath, install } = require("@puppeteer/browsers");
 const { execFileSync } = require("child_process");
 
-const CHROME_BUILD_ID = "157.0.8103.78";
+const CHROME_BUILD_ID = "117.0.5938.149";
 const CACHE_DIR = path.resolve(__dirname, "chrome");
 
 async function ensureChrome() {
