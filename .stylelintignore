@@ -2,6 +2,7 @@
 .husky/
 .nyc_output/
 .vscode/
+chrome/
 coverage/
 coverage-main/
 cypress/downloads

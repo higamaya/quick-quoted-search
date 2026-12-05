@@ -6,6 +6,7 @@ on:
   pull_request:
     branches: [main]
     paths-ignore: [coverage-main/**, cws/**]
+  workflow_dispatch:
 jobs:
   test:
     strategy:
@@ -27,18 +28,18 @@ jobs:
           php-version: "8.3"
       - name: Clone repo
         uses: actions/checkout@v7
-      - name: Run cypress
-        uses: cypress-io/github-action@v7.4.10
+      - name: Install dependencies
+        run: npm ci
+      - name: Cache Chrome for Testing
+        uses: actions/cache@v4
         with:
-          build: npx webpack build --mode=${{ matrix.mode }}
-          browser: ${{ matrix.browser }}
-          record: true
-          tag: ci,${{ matrix.mode }},${{ runner.os }},${{ matrix.browser }}
+          path: chrome
+          key: chrome-${{ runner.os }}-${{ runner.arch }}
+      - name: Build
+        run: npx webpack build --mode=${{ matrix.mode }}
+      - name: Run cypress
+        run: node run-cypress.js run --env coverage=false,test_on=ci,test_search_site=${{ matrix.test_search_site }},mode=${{ matrix.mode }} --record --tag ci,${{ matrix.mode }},${{ runner.os }},${{ matrix.browser }}
         env:
-          CYPRESS_coverage: false
-          CYPRESS_test_on: ci
-          CYPRESS_test_search_site: ${{ matrix.test_search_site }}
-          CYPRESS_mode: ${{ matrix.mode }}
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ELECTRON_EXTRA_LAUNCH_ARGS: "--disable-gpu-sandbox"

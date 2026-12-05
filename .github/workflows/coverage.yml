@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths: [src/**/*.js, cypress/**/*.js]
+  workflow_dispatch:
 jobs:
   coverage:
     name: "Run cypress with {mode: development, os: macos-latest, browser: chrome, test_search_site: off, coverage: on}"
@@ -28,20 +29,16 @@ jobs:
         run: npm run coverage-setup
       - name: Change disposition of code coverage report
         run: node -e "require('fs').copyFileSync('.nycrc.main.json', '.nycrc.json')"
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npx webpack build --mode=development
       - name: Run cypress
-        uses: cypress-io/github-action@v7.4.10
-        with:
-          build: npx webpack build --mode=development
-          browser: chrome
-          record: true
-          tag: ci,development,macOS,chrome,coverage
+        run: node run-cypress.js run --env coverage=true,test_on=ci,test_search_site=off,mode=development --record --tag ci,development,macOS,chrome,coverage
         env:
-          CYPRESS_coverage: true
-          CYPRESS_test_on: ci
-          CYPRESS_test_search_site: off
-          CYPRESS_mode: development
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ELECTRON_EXTRA_LAUNCH_ARGS: "--disable-gpu-sandbox"
       - name: Save videos as artifacts if failure
         if: failure()
         uses: actions/upload-artifact@v7
