@@ -30,7 +30,7 @@ async function ensureChrome() {
 
     if (process.platform === "darwin") {
       try {
-        execFileSync("xattr", ["-cr", executablePath], { stdio: "ignore" });
+        execFileSync("xattr", ["-cr", "com.apple.quarantine", executablePath], { stdio: "ignore" });
       } catch (_) {
         // 失敗しても続行
       }
