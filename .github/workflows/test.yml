@@ -35,6 +35,7 @@ jobs:
       - name: Run cypress
         run: node run-cypress.js run --headed --env coverage=false,test_on=ci,test_search_site=${{ matrix.test_search_site }},mode=${{ matrix.mode }} --record --tag ci,${{ matrix.mode }},${{ runner.os }},${{ matrix.browser }}
         env:
+          DEBUG: cypress:launcher,cypress:server:browsers
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ELECTRON_EXTRA_LAUNCH_ARGS: "--disable-gpu-sandbox"
