@@ -41,16 +41,16 @@ async function ensureChrome() {
 }
 
 async function main() {
-  const executablePath = await ensureChrome();
+  const isMac = process.platform === "darwin";
+  const browserArg = isMac ? "electron" : await ensureChrome();
 
-  // 第1引数に 'open' または 'run' を指定（省略時は 'run'）
   const rawArgs = process.argv.slice(2);
   const mode = rawArgs[0] === "open" || rawArgs[0] === "run" ? rawArgs[0] : "run";
   const restArgs = rawArgs[0] === "open" || rawArgs[0] === "run" ? rawArgs.slice(1) : rawArgs;
 
-  const cypressArgs = ["cypress", mode, "--e2e", "--browser", executablePath, ...restArgs];
+  const cypressArgs = ["cypress", mode, "--e2e", "--browser", browserArg, ...restArgs];
 
-  console.log(`Using browser: ${executablePath}`);
+  console.log(`Using browser: ${browserArg}`);
 
   const result = spawnSync("npx", cypressArgs, {
     stdio: "inherit",
