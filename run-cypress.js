@@ -2,6 +2,7 @@ const { spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const { Browser, detectBrowserPlatform, computeExecutablePath, install } = require("@puppeteer/browsers");
+const { execFileSync } = require("child_process");
 
 const CHROME_BUILD_ID = "157.0.8103.78";
 const CACHE_DIR = path.resolve(__dirname, "chrome");
@@ -26,6 +27,16 @@ async function ensureChrome() {
     console.log(`Chrome for Testing (${CHROME_BUILD_ID} / ${platform}) をダウンロードしています...`);
     const installed = await install(browserOptions);
     executablePath = installed.executablePath;
+
+    if (process.platform === "darwin") {
+      const appIndex = executablePath.indexOf(".app");
+      const targetPath = appIndex !== -1 ? executablePath.slice(0, appIndex + 4) : executablePath;
+      try {
+        execFileSync("xattr", ["-cr", targetPath], { stdio: "ignore" });
+      } catch (_) {
+        // 失敗しても続行
+      }
+    }
   }
 
   return executablePath;
