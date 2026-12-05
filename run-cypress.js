@@ -31,10 +31,15 @@ async function ensureChrome() {
     if (process.platform === "darwin") {
       const appIndex = executablePath.indexOf(".app");
       const targetPath = appIndex !== -1 ? executablePath.slice(0, appIndex + 4) : executablePath;
+
       try {
-        execFileSync("xattr", ["-cr", targetPath], { stdio: "ignore" });
-      } catch (_) {
-        // 失敗しても続行
+        execFileSync("xattr", ["-cr", targetPath], { stdio: "inherit" });
+        const remaining = execFileSync("xattr", ["-lr", targetPath], {
+          encoding: "utf8",
+        }).trim();
+        console.log(remaining ? `Remaining xattr:\n${remaining}` : `Quarantine/xattr cleared for: ${targetPath}`);
+      } catch (err) {
+        console.log(`xattr check note: ${err.message}`);
       }
     }
   }
