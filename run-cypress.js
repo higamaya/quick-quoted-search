@@ -29,10 +29,8 @@ async function ensureChrome() {
     executablePath = installed.executablePath;
 
     if (process.platform === "darwin") {
-      const appIndex = executablePath.indexOf(".app");
-      const targetPath = appIndex !== -1 ? executablePath.slice(0, appIndex + 4) : executablePath;
       try {
-        execFileSync("xattr", ["-cr", targetPath], { stdio: "ignore" });
+        execFileSync("xattr", ["-cr", executablePath], { stdio: "ignore" });
       } catch (_) {
         // 失敗しても続行
       }
