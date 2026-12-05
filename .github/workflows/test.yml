@@ -33,7 +33,7 @@ jobs:
       - name: Build
         run: npx webpack build --mode=${{ matrix.mode }}
       - name: Run cypress
-        run: node run-cypress.js run --env coverage=false,test_on=ci,test_search_site=${{ matrix.test_search_site }},mode=${{ matrix.mode }} --record --tag ci,${{ matrix.mode }},${{ runner.os }},${{ matrix.browser }}
+        run: node run-cypress.js run --headed --env coverage=false,test_on=ci,test_search_site=${{ matrix.test_search_site }},mode=${{ matrix.mode }} --record --tag ci,${{ matrix.mode }},${{ runner.os }},${{ matrix.browser }}
         env:
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

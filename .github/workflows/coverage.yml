@@ -34,7 +34,7 @@ jobs:
       - name: Build
         run: npx webpack build --mode=development
       - name: Run cypress
-        run: node run-cypress.js run --env coverage=true,test_on=ci,test_search_site=off,mode=development --record --tag ci,development,macOS,chrome,coverage
+        run: node run-cypress.js run --headed --env coverage=true,test_on=ci,test_search_site=off,mode=development --record --tag ci,development,macOS,chrome,coverage
         env:
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
