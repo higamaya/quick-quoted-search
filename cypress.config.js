@@ -8,6 +8,15 @@ module.exports = defineConfig({
     setupNodeEvents(on, config) {
       require("@cypress/code-coverage/task")(on, config);
       on("file:preprocessor", require("@cypress/code-coverage/use-babelrc"));
+      on("before:browser:launch", (browser = {}, launchOptions) => {
+        if (browser.family === "chromium") {
+          if (process.platform === "darwin") {
+            launchOptions.args.push("--disable-gpu");
+            launchOptions.args.push("--no-sandbox");
+          }
+        }
+        return launchOptions;
+      });
       return config;
     },
     env: {
