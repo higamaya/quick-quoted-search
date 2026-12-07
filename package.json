@@ -25,7 +25,7 @@
     "css-loader": "^6.11.0",
     "cypress": "^11.2.0",
     "cypress-real-events": "^1.13.0",
-    "cz-conventional-changelog": "^3.3.0",
+    "cz-conventional-changelog": "^5.0.0",
     "dependency-cruiser": "^12.1.0",
     "eslint": "^8.57.1",
     "eslint-plugin-cypress": "^2.12.1",
